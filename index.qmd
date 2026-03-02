@@ -1,18 +1,22 @@
 ---
 title: "Perils Database"
-format: 
+format:
   html:
     page-layout: full
 ---
 
-::: {.dashboard-title}
-# Global Environmental Risk Monitor
-Real-time tracking of environmental risks across the world
+::: {.hero}
+::: {.hero-inner}
+:::{.hero-subtitle}
+Real-time tracking of environmental risks across the world.
 :::
+:::
+:::
+
 ```{ojs}
 //| echo: false
 // Load the environmental risk data
-data = FileAttachment("data/environmental_risks.csv").csv({typed: true})
+data = FileAttachment("data/environmental_risks.csv").csv({ typed: true })
 
 // Get unique values for filters
 regions = ["All Regions", ...new Set(data.map(d => d.region))]
@@ -31,23 +35,36 @@ riskTypes = ["All Types", ...new Set(data.map(d => d.risk_type))]
 ### Filters
 ```{ojs}
 //| echo: false
-viewof selectedRegion = Inputs.select(
-  regions,
-  {label: "Region", value: "All Regions"}
-)
+viewof selectedRegion = Inputs.select(regions, {
+  label: "Region",
+  value: "All Regions"
+})
 
-viewof selectedRiskType = Inputs.select(
-  riskTypes,
-  {label: "Risk Type", value: "All Types"}
-)
+viewof selectedRiskType = Inputs.select(riskTypes, {
+  label: "Risk Type",
+  value: "All Types"
+})
 
-viewof minRiskScore = Inputs.range(
-  [0, 10],
-  {label: "Minimum Risk Score", value: 0, step: 0.5}
-)
+viewof minRiskScore = Inputs.range([0, 10], {
+  label: "Minimum Risk Score",
+  value: 0,
+  step: 0.5
+})
 ```
 :::
 
+```{ojs}
+//| echo: false
+// Filter data based on user selections
+filteredData = data.filter(d => {
+  const regionMatch = selectedRegion === "All Regions" || d.region === selectedRegion
+  const riskMatch = selectedRiskType === "All Types" || d.risk_type === selectedRiskType
+  const scoreMatch = d.risk_score >= minRiskScore
+  return regionMatch && riskMatch && scoreMatch
+})
+```
+
+::: {.kpi-grid}
 ::: {.stat-card style="background: linear-gradient(135deg, #e74c3c, #c0392b);"}
 ### ${filteredData.length}
 Total Risk Events
@@ -62,85 +79,73 @@ Average Risk Score
 ### ${d3.format(".2s")(d3.sum(filteredData, d => d.population_affected))}
 People Affected
 :::
+:::
 
 :::
 
 ::: {.g-col-12 .g-col-md-9}
-```{ojs}
-//| echo: false
-// Filter data based on user selections
-filteredData = data.filter(d => {
-  const regionMatch = selectedRegion === "All Regions" || d.region === selectedRegion;
-  const riskMatch = selectedRiskType === "All Types" || d.risk_type === selectedRiskType;
-  const scoreMatch = d.risk_score >= minRiskScore;
-  return regionMatch && riskMatch && scoreMatch;
-})
-```
 
 ### World Map
-````{ojs}
+
+```{ojs}
 //| echo: false
+// Leaflet CSS
 html`<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>`
-````
-````{ojs}
+```
+
+```{ojs}
 //| echo: false
-leaflet = require('leaflet@1.9.4')
-````
-````{ojs}
+leaflet = require("leaflet@1.9.4")
+```
+
+```{ojs}
 //| echo: false
 mapDisplay = {
-  const container = html`<div style="height: 600px; width: 100%; border: 1px solid #ddd; border-radius: 8px;"></div>`;
-  
-  yield container;
-  
-  // Remove any existing Leaflet instance
-  if (container._leaflet_id) {
-    container._leaflet_id = undefined;
-  }
-  
-  const map = leaflet.map(container).setView([20, 0], 2);
-  
-  leaflet.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© OpenStreetMap contributors',
+  const container = html`<div class="map-container"><div class="map-inner"></div></div>`
+  yield container
+
+  // Initialize map on the inner element
+  const map = leaflet.map(container.querySelector(".map-inner")).setView([20, 0], 2)
+
+  leaflet.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "© OpenStreetMap contributors",
     maxZoom: 18
-  }).addTo(map);
-  
+  }).addTo(map)
+
   const colors = {
-    'Flood': '#3498db',
-    'Drought': '#f39c12',
-    'Wildfire': '#e74c3c',
-    'Storm': '#9b59b6'
-  };
-  
+    Flood: "#3498db",
+    Drought: "#f39c12",
+    Wildfire: "#e74c3c",
+    Storm: "#9b59b6"
+  }
+
   filteredData.forEach(d => {
     leaflet.circleMarker([d.lat, d.lon], {
       radius: d.risk_score * 2.5,
-      fillColor: colors[d.risk_type],
-      color: '#fff',
+      fillColor: colors[d.risk_type] ?? "#64748b",
+      color: "#fff",
       weight: 2,
       fillOpacity: 0.7
     })
-    .bindPopup(`
-      <b>${d.country}</b><br>
-      Type: ${d.risk_type}<br>
-      Score: ${d.risk_score}/10<br>
-      Affected: ${d3.format(",")(d.population_affected)}
-    `)
-    .addTo(map);
-  });
-  
-  setTimeout(() => map.invalidateSize(), 100);
+      .bindPopup(`
+        <b>${d.country}</b><br>
+        Type: ${d.risk_type}<br>
+        Score: ${d.risk_score}/10<br>
+        Affected: ${d3.format(",")(d.population_affected)}
+      `)
+      .addTo(map)
+  })
+
+  setTimeout(() => map.invalidateSize(), 100)
 }
-````
-
-
+```
 #### Legend
 
-<div style="display: flex; gap: 20px; margin-top: 15px; flex-wrap: wrap;">
-  <div><span style="display: inline-block; width: 20px; height: 20px; background: #3498db; border-radius: 50%;"></span> Flood</div>
-  <div><span style="display: inline-block; width: 20px; height: 20px; background: #f39c12; border-radius: 50%;"></span> Drought</div>
-  <div><span style="display: inline-block; width: 20px; height: 20px; background: #e74c3c; border-radius: 50%;"></span> Wildfire</div>
-  <div><span style="display: inline-block; width: 20px; height: 20px; background: #9b59b6; border-radius: 50%;"></span> Storm</div>
+<div class="legend">
+  <span class="legend-item">Flood</span>
+  <span class="legend-item">Drought</span>
+  <span class="legend-item">Wildfire</span>
+  <span class="legend-item">Storm</span>
 </div>
 
 :::
@@ -158,14 +163,12 @@ mapDisplay = {
 Plot.plot({
   marginLeft: 60,
   marginBottom: 60,
-  x: {label: "Risk Type"},
-  y: {label: "Count"},
+  x: { label: "Risk Type" },
+  y: { label: "Count" },
   marks: [
-    Plot.barY(filteredData, 
-      Plot.groupX(
-        {y: "count"}, 
-        {x: "risk_type", fill: "risk_type", tip: true}
-      )
+    Plot.barY(
+      filteredData,
+      Plot.groupX({ y: "count" }, { x: "risk_type", fill: "risk_type", tip: true })
     ),
     Plot.ruleY([0])
   ],
@@ -184,14 +187,12 @@ Plot.plot({
 Plot.plot({
   marginLeft: 120,
   marginBottom: 60,
-  x: {label: "Average Risk Score"},
-  y: {label: "Region"},
+  x: { label: "Average Risk Score" },
+  y: { label: "Region" },
   marks: [
-    Plot.barX(filteredData,
-      Plot.groupY(
-        {x: "mean"},
-        {y: "region", x: "risk_score", fill: "#2c3e50", tip: true}
-      )
+    Plot.barX(
+      filteredData,
+      Plot.groupY({ x: "mean" }, { y: "region", x: "risk_score", tip: true })
     ),
     Plot.ruleX([0])
   ]
@@ -204,6 +205,7 @@ Plot.plot({
 ```{ojs}
 //| echo: false
 topCountries = filteredData
+  .slice()
   .sort((a, b) => b.population_affected - a.population_affected)
   .slice(0, 15)
 
@@ -211,15 +213,15 @@ Plot.plot({
   marginLeft: 100,
   marginBottom: 60,
   height: 400,
-  x: {label: "Population Affected", tickFormat: "~s"},
-  y: {label: "Country"},
+  x: { label: "Population Affected", tickFormat: "~s" },
+  y: { label: "Country" },
   marks: [
     Plot.barX(topCountries, {
       x: "population_affected",
       y: "country",
       fill: "risk_type",
       tip: true,
-      sort: {y: "x", reverse: true}
+      sort: { y: "x", reverse: true }
     }),
     Plot.ruleX([0])
   ],
@@ -240,7 +242,7 @@ Inputs.table(filteredData, {
   columns: ["country", "region", "risk_type", "risk_score", "population_affected"],
   header: {
     country: "Country",
-    region: "Region", 
+    region: "Region",
     risk_type: "Risk Type",
     risk_score: "Risk Score",
     population_affected: "Population Affected"
@@ -251,9 +253,9 @@ Inputs.table(filteredData, {
   width: {
     country: 150,
     region: 120,
-    risk_type: 100,
-    risk_score: 100,
-    population_affected: 150
+    risk_type: 110,
+    risk_score: 110,
+    population_affected: 170
   }
 })
 ```

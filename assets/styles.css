@@ -1,0 +1,325 @@
+/* =========================================================
+   Perils — Modern polish + dashboard UI + Observable Inputs
+   Save as: assets/styles.css  (recommended) or styles.css
+   ========================================================= */
+
+/* ---------- Design tokens ---------- */
+:root{
+  --bg: #0b1220;
+  --surface: rgba(255,255,255,0.86);
+  --surface-2: rgba(255,255,255,0.94);
+  --text: #0f172a;
+  --muted: #475569;
+
+  --primary-color: #2c3e50;
+  --secondary-color: #3498db;
+  --accent-color: #e74c3c;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+
+  --shadow-sm: 0 6px 18px rgba(2, 8, 23, 0.06);
+  --shadow-md: 0 18px 40px rgba(2, 8, 23, 0.10);
+
+  --border: rgba(15, 23, 42, 0.10);
+}
+
+/* ---------- Base ---------- */
+body{
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* subtle atlas-style background */
+  background:
+    radial-gradient(1200px 600px at 20% 10%, rgba(52,152,219,0.16), transparent 60%),
+    radial-gradient(900px 450px at 80% 0%, rgba(231,76,60,0.10), transparent 55%),
+    linear-gradient(180deg, #f7f9fc 0%, #ffffff 55%, #f7f9fc 100%);
+}
+
+/* Make the content breathe */
+#quarto-content, .page-columns, main.content{
+  padding-top: 1.25rem;
+}
+
+/* Headings: modern weight + spacing */
+h1, h2, h3{
+  letter-spacing: -0.02em;
+}
+h1{
+  font-weight: 750;
+  line-height: 1.1;
+}
+h2{
+  font-weight: 700;
+  margin-top: 2rem;
+}
+
+/* ---------- Navbar polish ---------- */
+.navbar{
+  border-bottom: 1px solid rgba(15,23,42,0.08);
+  backdrop-filter: blur(10px);
+}
+.navbar .navbar-brand{
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.navbar .nav-link{
+  font-weight: 600;
+  opacity: 0.92;
+}
+.navbar .nav-link:hover{
+  opacity: 1;
+}
+
+/* ---------- Card-like sections ---------- */
+.card, .filter-section, .feature-card, .about-section, .contact-form{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Make your existing blocks more premium */
+.filter-section{
+  padding: 1.25rem;
+}
+
+.feature-card{
+  border-left: 4px solid rgba(52,152,219,0.9);
+}
+
+/* ---------- Stat cards ---------- */
+.stat-card{
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 1.5rem 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::after{
+  content:"";
+  position:absolute;
+  inset:-60px -60px auto auto;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), transparent 60%);
+  transform: rotate(10deg);
+}
+.stat-card h3{
+  font-size: 2.2rem;
+  margin: 0;
+}
+.stat-card p{
+  margin: 0.45rem 0 0 0;
+  opacity: 0.92;
+}
+
+/* ---------- Hero header ---------- */
+.hero{
+  margin: 0.5rem 0 1.25rem 0;
+}
+.hero-inner{
+  padding: 1.25rem 1.25rem;
+  border-radius: 16px;
+  border: 1px solid rgba(15,23,42,0.10);
+  background: rgba(255,255,255,0.86);
+  box-shadow: 0 16px 38px rgba(2,8,23,0.08);
+}
+.hero h1{
+  margin: 0 0 0.35rem 0;
+}
+.hero-subtitle{
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+/* ---------- KPI grid ---------- */
+.kpi-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  margin: 0.85rem 0 0 0;
+}
+
+/* NOTE:
+   Your left column is narrow on desktop (md-3), so 1-column KPIs is correct.
+   If later you move KPIs to a wider area, uncomment this:
+*/
+/*
+@media (min-width: 992px){
+  .kpi-grid{ grid-template-columns: repeat(3, 1fr); }
+}
+*/
+
+/* ---------- Map container ---------- */
+.map-container{
+  height: 650px;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(15,23,42,0.10);
+  box-shadow: 0 18px 42px rgba(2,8,23,0.10);
+  background: rgba(255,255,255,0.94);
+  position: relative;
+}
+.map-inner{
+  height: 100%;
+  width: 100%;
+}
+
+/* Leaflet controls: consistent rounded look */
+.leaflet-control{
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(2,8,23,0.14);
+}
+.leaflet-bar a{
+  border-radius: 0 !important;
+}
+
+/* ---------- Legend ---------- */
+.legend{
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(15,23,42,0.10);
+  background: rgba(255,255,255,0.86);
+}
+.legend-item{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #334155;
+}
+.legend-item::before{
+  content:"";
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  display: inline-block;
+  box-shadow: 0 6px 14px rgba(2,8,23,0.15);
+}
+.legend-item:nth-child(1)::before{ background: #3498db; }
+.legend-item:nth-child(2)::before{ background: #f39c12; }
+.legend-item:nth-child(3)::before{ background: #e74c3c; }
+.legend-item:nth-child(4)::before{ background: #9b59b6; }
+
+/* ---------- Contact form (kept from your original) ---------- */
+.contact-form{
+  max-width: 600px;
+  margin: 2rem auto;
+}
+.contact-form input,
+.contact-form textarea{
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(15,23,42,0.14);
+  border-radius: 12px;
+  font-size: 1rem;
+  background: rgba(255,255,255,0.92);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.contact-form input:focus,
+.contact-form textarea:focus{
+  outline: none;
+  border-color: rgba(52,152,219,0.55);
+  box-shadow: 0 0 0 4px rgba(52,152,219,0.18);
+}
+.contact-form button{
+  background-color: var(--secondary-color);
+  color: white;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 650;
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 10px 22px rgba(52,152,219,0.22);
+  transform: translateY(0);
+}
+.contact-form button:hover{
+  background-color: var(--primary-color);
+  box-shadow: 0 14px 28px rgba(44,62,80,0.22);
+  transform: translateY(-1px);
+}
+
+/* ---------- Footer polish ---------- */
+.page-footer{
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(15,23,42,0.10);
+  color: var(--muted);
+}
+.page-footer a{
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(71,85,105,0.35);
+}
+.page-footer a:hover{
+  border-bottom-color: rgba(71,85,105,0.75);
+}
+
+/* =========================================================
+   Observable Inputs styling (fixes the Filters layout)
+   ========================================================= */
+
+/* Each Observable Inputs control is usually a <form> */
+.filter-section form{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+  margin: 0 0 0.95rem 0;
+}
+
+/* Make labels clean and consistent */
+.filter-section form > label{
+  font-weight: 650;
+  color: #334155;
+  margin: 0;
+}
+
+/* Inputs/selects full width + modern */
+.filter-section select,
+.filter-section input[type="number"],
+.filter-section input[type="text"]{
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(15,23,42,0.14);
+  padding: 0.6rem 0.75rem;
+  background: rgba(255,255,255,0.92);
+}
+
+/* Range sliders full width */
+.filter-section input[type="range"]{
+  width: 100%;
+}
+
+/* Focus state */
+.filter-section select:focus,
+.filter-section input:focus{
+  outline: none;
+  border-color: rgba(52,152,219,0.55);
+  box-shadow: 0 0 0 4px rgba(52,152,219,0.18);
+}
+
+/* If Observable adds wrappers, keep them from shrinking strangely */
+.filter-section .observablehq,
+.filter-section .observablehq--inspect,
+.filter-section .observablehq--field{
+  max-width: 100%;
+}
+
+/* Optional: small helper text */
+.muted{
+  color: #64748b;
+  font-size: 0.95rem;
+}
