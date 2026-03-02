@@ -1,0 +1,31 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Environmental Risk Atlas"
+  navbar:
+    background: primary
+    left:
+      - text: "Dashboard"
+        href: index.qmd
+      - text: "About"
+        href: about.qmd
+      - text: "Contact"
+        href: contact.qmd
+  page-footer:
+    left: |
+      © 2024 Environmental Risk Atlas. All rights reserved.
+    center: |
+      Built with [Quarto](https://quarto.org)
+    right:
+      - icon: github
+        href: https://github.com/yourusername/environmental-atlas
+      - icon: twitter
+        href: https://twitter.com/yourhandle
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: false

@@ -1,0 +1,99 @@
+---
+title: "About"
+---
+
+::: {.about-section}
+
+## About the Environmental Risk Atlas
+
+The Environmental Risk Atlas is an interactive platform designed to visualize and monitor environmental risks across the globe. Our mission is to provide accessible, data-driven insights into the environmental challenges facing different regions worldwide.
+
+### Our Mission
+
+We believe that understanding environmental risks is the first step toward building resilience and developing effective mitigation strategies. By making complex environmental data accessible and interactive, we aim to:
+
+- **Raise Awareness:** Help communities understand the environmental risks they face
+- **Support Decision-Making:** Provide policymakers with data-driven insights
+- **Enable Research:** Facilitate environmental research and analysis
+- **Foster Collaboration:** Connect stakeholders working on environmental resilience
+
+### What We Track
+
+Our platform monitors four major categories of environmental risks:
+
+::: {.feature-card}
+#### 🌊 Flood Risks
+Monitoring areas vulnerable to flooding from rivers, coastal surge, and extreme precipitation events.
+:::
+
+::: {.feature-card}
+#### 🌵 Drought Conditions
+Tracking regions experiencing water scarcity and prolonged periods of insufficient rainfall.
+:::
+
+::: {.feature-card}
+#### 🔥 Wildfire Threats
+Identifying areas at high risk of wildfires due to dry conditions, vegetation, and climate factors.
+:::
+
+::: {.feature-card}
+#### 🌪️ Storm Events
+Monitoring severe weather patterns including hurricanes, cyclones, and extreme storm systems.
+:::
+
+### Our Approach
+
+We aggregate data from multiple sources including:
+
+- Satellite imagery and remote sensing data
+- National meteorological services
+- Environmental monitoring agencies
+- Research institutions and universities
+- International environmental organizations
+
+Our risk scores (0-10 scale) are calculated based on multiple factors including:
+
+- **Severity:** Intensity of the environmental threat
+- **Frequency:** How often events occur in the region
+- **Vulnerability:** Population exposure and infrastructure at risk
+- **Impact:** Historical and projected consequences
+
+### Technology
+
+This platform is built using modern web technologies to ensure accessibility and performance:
+
+- **Quarto:** For reproducible, interactive documents
+- **Observable JS:** For dynamic data visualization
+- **Leaflet:** For interactive mapping
+- **D3.js & Plot:** For statistical visualizations
+
+### Limitations
+
+This prototype uses simulated data for demonstration purposes. In a production environment, the platform would integrate with:
+
+- Real-time environmental monitoring systems
+- Historical climate databases
+- Predictive modeling systems
+- Ground-truth verification networks
+
+### Get Involved
+
+We welcome collaboration from:
+
+- Environmental scientists and researchers
+- Data scientists and developers
+- Policy makers and planners
+- Community organizations
+- Anyone interested in environmental resilience
+
+Visit our [Contact page](contact.qmd) to get in touch or contribute to the project.
+
+### Open Source
+
+This project is open source and available on GitHub. We encourage contributions, feedback, and collaboration from the community.
+
+---
+
+*Last updated: February 2024*
+
+:::
