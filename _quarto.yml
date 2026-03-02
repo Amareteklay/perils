@@ -3,26 +3,21 @@ project:
   output-dir: docs
 
 website:
-  title: "Environmental Risk Atlas"
+  title: ""
   navbar:
+    logo: assets/logo.svg
     background: primary
     left:
-      - text: "Dashboard"
-        href: index.qmd
       - text: "About"
-        href: about.qmd
+        href: pages/about.qmd
       - text: "Contact"
-        href: contact.qmd
+        href: pages/contact.qmd
   page-footer:
-    left: |
-      © 2024 Environmental Risk Atlas. All rights reserved.
     center: |
-      Built with [Quarto](https://quarto.org)
+      © 2026 Perils. All rights reserved.
     right:
       - icon: github
-        href: https://github.com/yourusername/environmental-atlas
-      - icon: twitter
-        href: https://twitter.com/yourhandle
+        href: https://github.com/Amareteklay/perils
 
 format:
   html:
