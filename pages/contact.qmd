@@ -1,10 +1,12 @@
 ---
 title: "Contact"
+format:
+  html:
+    css: assets/styles.css
+    code-copy: false
 ---
 
-::: {.about-section}
-
-## Get in Touch
+::: {.content-wrap}
 
 We'd love to hear from you! Whether you have questions, suggestions, or want to collaborate, feel free to reach out.
 
@@ -12,129 +14,41 @@ We'd love to hear from you! Whether you have questions, suggestions, or want to 
 
 ::: {.contact-form}
 ```{ojs}
-viewof contactName = Inputs.text({
-  label: "Name",
-  placeholder: "Your name"
+//| echo: false
+
+viewof contactForm = Inputs.form({
+  Name: Inputs.text({ placeholder: "Your name" }),
+  Email: Inputs.text({ placeholder: "your.email@example.com", type: "email" }),
+  Subject: Inputs.select(
+    ["General Inquiry", "Data Question", "Collaboration", "Technical Support", "Other"],
+    { value: "General Inquiry" }
+  ),
+  Message: Inputs.textarea({ placeholder: "Your message here...", rows: 6 })
 })
+```
+```{ojs}
+//| echo: false
+viewof submit = Inputs.button("Send Message", {value: 0})
+```
 
-viewof contactEmail = Inputs.text({
-  label: "Email",
-  placeholder: "your.email@example.com",
-  type: "email"
-})
-
-viewof contactSubject = Inputs.select(
-  ["General Inquiry", "Data Question", "Collaboration", "Technical Support", "Other"],
-  {label: "Subject"}
-)
-
-viewof contactMessage = Inputs.textarea({
-  label: "Message",
-  placeholder: "Your message here...",
-  rows: 6
-})
-
-viewof submitButton = Inputs.button("Send Message")
+```{ojs}
+//| echo: false
 
 submissionResult = {
-  if (submitButton) {
+  if (contactForm && contactForm.Name && contactForm.Email && contactForm.Message) {
     return html`
-      <div style="padding: 1rem; background-color: #d4edda; border: 1px solid #c3e6cb; border-radius: 4px; color: #155724; margin-top: 1rem;">
-        <strong>Thank you for your message!</strong><br>
-        We'll get back to you at ${contactEmail} as soon as possible.
+      <div style="margin-top: 1rem; padding: 1rem; background-color: #d4edda; border: 1px solid #c3e6cb; border-radius: 4px; color: #155724;">
+        <strong>✓ Thank you for your message!</strong><br>
+        We'll get back to you at <b>${contactForm.Email}</b> as soon as possible.
         <br><br>
         <em>Note: This is a demo form. In production, this would integrate with an email service or backend API.</em>
       </div>
     `;
   }
+  return html``;
 }
 ```
-:::
-
-### Other Ways to Connect
-
-::: {.grid}
-
-::: {.g-col-12 .g-col-md-4}
-::: {.feature-card}
-#### 📧 Email
-environmental.atlas@example.com
-
-For general inquiries and support
-:::
-:::
-
-::: {.g-col-12 .g-col-md-4}
-::: {.feature-card}
-#### 💼 GitHub
-[github.com/yourorg/atlas](https://github.com)
-
-Contribute to the project or report issues
-:::
-:::
-
-::: {.g-col-12 .g-col-md-4}
-::: {.feature-card}
-#### 🐦 Twitter
-[@EnviroAtlas](https://twitter.com)
-
-Follow us for updates
-:::
-:::
 
 :::
-
-### Collaboration Opportunities
-
-We're actively seeking partnerships with:
-
-- **Research Institutions:** For data validation and methodology improvement
-- **Environmental Agencies:** For data integration and real-time monitoring
-- **NGOs:** For community outreach and impact assessment
-- **Technology Partners:** For infrastructure and development support
-- **Funding Organizations:** To expand our capabilities and reach
-
-### Report an Issue
-
-Found a bug or have a technical issue? Please report it on our [GitHub Issues page](https://github.com/yourorg/atlas/issues).
-
-### Data Requests
-
-For bulk data access or API integration:
-- Email: data.requests@example.com
-- Include: Organization name, intended use, and required data scope
-
-### Media Inquiries
-
-For press and media inquiries:
-- Email: media@example.com
-- Phone: +1 (555) 123-4567
-
----
-
-### Location
-
-**Environmental Risk Atlas Project**  
-123 Climate Street  
-San Francisco, CA 94102  
-United States
-
-*Office hours: Monday-Friday, 9:00 AM - 5:00 PM PST*
-
----
-
-### Frequently Asked Questions
-
-**Q: Is the data free to use?**  
-A: Yes, our data is available under an open license for non-commercial use. Contact us for commercial licensing.
-
-**Q: How often is data updated?**  
-A: In production, data would be updated daily. This prototype uses static demonstration data.
-
-**Q: Can I contribute data?**  
-A: Absolutely! We welcome data contributions. Please contact us to discuss integration.
-
-**Q: Do you provide custom reports?**  
-A: Yes, we offer custom analysis and reporting for organizations. Contact us for details.
 
 :::

@@ -75,7 +75,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1bbae1611a85f76ab1e08bcff18e18ec.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a2e72b71af42ebea85185b4bf20b2885.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -171,171 +171,64 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="get-in-touch" class="level2 about-section">
-<h2 class="anchored" data-anchor-id="get-in-touch">Get in Touch</h2>
+<div class="content-wrap">
 <p>We’d love to hear from you! Whether you have questions, suggestions, or want to collaborate, feel free to reach out.</p>
 <section id="contact-form" class="level3">
 <h3 class="anchored" data-anchor-id="contact-form">Contact Form</h3>
 <div class="contact-form">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" data-startfrom="15" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 14;"><span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>viewof contactName <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">text</span>({</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">label</span><span class="op">:</span> <span class="st">"Name"</span><span class="op">,</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">placeholder</span><span class="op">:</span> <span class="st">"Your name"</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>viewof contactEmail <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">text</span>({</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">label</span><span class="op">:</span> <span class="st">"Email"</span><span class="op">,</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">placeholder</span><span class="op">:</span> <span class="st">"your.email@example.com"</span><span class="op">,</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="dt">type</span><span class="op">:</span> <span class="st">"email"</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>viewof contactSubject <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>(</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"General Inquiry"</span><span class="op">,</span> <span class="st">"Data Question"</span><span class="op">,</span> <span class="st">"Collaboration"</span><span class="op">,</span> <span class="st">"Technical Support"</span><span class="op">,</span> <span class="st">"Other"</span>]<span class="op">,</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"Subject"</span>}</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>viewof contactMessage <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">textarea</span>({</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="dt">label</span><span class="op">:</span> <span class="st">"Message"</span><span class="op">,</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="dt">placeholder</span><span class="op">:</span> <span class="st">"Your message here..."</span><span class="op">,</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  <span class="dt">rows</span><span class="op">:</span> <span class="dv">6</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>viewof submitButton <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">button</span>(<span class="st">"Send Message"</span>)</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>submissionResult <span class="op">=</span> {</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (submitButton) {</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">html</span><span class="vs">`</span></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div style="padding: 1rem; background-color: #d4edda; border: 1px solid #c3e6cb; border-radius: 4px; color: #155724; margin-top: 1rem;"&gt;</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;strong&gt;Thank you for your message!&lt;/strong&gt;&lt;br&gt;</span></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="vs">        We'll get back to you at </span><span class="sc">${</span>contactEmail<span class="sc">}</span><span class="vs"> as soon as possible.</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;br&gt;&lt;br&gt;</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;em&gt;Note: This is a demo form. In production, this would integrate with an email service or backend API.&lt;/em&gt;</span></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;/div&gt;</span></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="vs">    `</span><span class="op">;</span></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="17" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 16;"><span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>viewof contactForm <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Name</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">text</span>({ <span class="dt">placeholder</span><span class="op">:</span> <span class="st">"Your name"</span> })<span class="op">,</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Email</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">text</span>({ <span class="dt">placeholder</span><span class="op">:</span> <span class="st">"your.email@example.com"</span><span class="op">,</span> <span class="dt">type</span><span class="op">:</span> <span class="st">"email"</span> })<span class="op">,</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Subject</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">select</span>(</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"General Inquiry"</span><span class="op">,</span> <span class="st">"Data Question"</span><span class="op">,</span> <span class="st">"Collaboration"</span><span class="op">,</span> <span class="st">"Technical Support"</span><span class="op">,</span> <span class="st">"Other"</span>]<span class="op">,</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    { <span class="dt">value</span><span class="op">:</span> <span class="st">"General Inquiry"</span> }</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  )<span class="op">,</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Message</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">textarea</span>({ <span class="dt">placeholder</span><span class="op">:</span> <span class="st">"Your message here..."</span><span class="op">,</span> <span class="dt">rows</span><span class="op">:</span> <span class="dv">6</span> })</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
-<div>
-<div id="ojs-cell-1-1" data-nodetype="declaration">
+<div id="ojs-cell-1" data-nodetype="declaration">
 
 </div>
 </div>
 </div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="30" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 29;"><span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>viewof submit <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">button</span>(<span class="st">"Send Message"</span><span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">0</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
-<div>
-<div id="ojs-cell-1-2" data-nodetype="declaration">
+<div id="ojs-cell-2" data-nodetype="declaration">
 
 </div>
 </div>
 </div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="35" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 34;"><span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>submissionResult <span class="op">=</span> {</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (contactForm <span class="op">&amp;&amp;</span> contactForm<span class="op">.</span><span class="at">Name</span> <span class="op">&amp;&amp;</span> contactForm<span class="op">.</span><span class="at">Email</span> <span class="op">&amp;&amp;</span> contactForm<span class="op">.</span><span class="at">Message</span>) {</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">html</span><span class="vs">`</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;div style="margin-top: 1rem; padding: 1rem; background-color: #d4edda; border: 1px solid #c3e6cb; border-radius: 4px; color: #155724;"&gt;</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;strong&gt;✓ Thank you for your message!&lt;/strong&gt;&lt;br&gt;</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="vs">        We'll get back to you at &lt;b&gt;</span><span class="sc">${</span>contactForm<span class="op">.</span><span class="at">Email</span><span class="sc">}</span><span class="vs">&lt;/b&gt; as soon as possible.</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;br&gt;&lt;br&gt;</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;em&gt;Note: This is a demo form. In production, this would integrate with an email service or backend API.&lt;/em&gt;</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;/div&gt;</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="vs">    `</span><span class="op">;</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">``</span><span class="op">;</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
-<div>
-<div id="ojs-cell-1-3" data-nodetype="declaration">
-
-</div>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<div id="ojs-cell-1-4" data-nodetype="declaration">
-
-</div>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<div id="ojs-cell-1-5" data-nodetype="declaration">
-
-</div>
-</div>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<div id="ojs-cell-1-6" data-nodetype="declaration">
+<div id="ojs-cell-3" data-nodetype="declaration">
 
 </div>
 </div>
 </div>
 </div>
-</div>
-</section>
-<section id="other-ways-to-connect" class="level3">
-<h3 class="anchored" data-anchor-id="other-ways-to-connect">Other Ways to Connect</h3>
-<div class="grid">
-<div class="g-col-12 g-col-md-4">
-<section id="email" class="level4 feature-card">
-<h4 class="anchored" data-anchor-id="email">📧 Email</h4>
-<p>environmental.atlas@example.com</p>
-<p>For general inquiries and support</p>
 </section>
 </div>
-<div class="g-col-12 g-col-md-4">
-<section id="github" class="level4 feature-card">
-<h4 class="anchored" data-anchor-id="github">💼 GitHub</h4>
-<p><a href="https://github.com">github.com/yourorg/atlas</a></p>
-<p>Contribute to the project or report issues</p>
-</section>
-</div>
-<div class="g-col-12 g-col-md-4">
-<section id="twitter" class="level4 feature-card">
-<h4 class="anchored" data-anchor-id="twitter">🐦 Twitter</h4>
-<p><a href="https://twitter.com"><span class="citation" data-cites="EnviroAtlas">@EnviroAtlas</span></a></p>
-<p>Follow us for updates</p>
-</section>
-</div>
-</div>
-</section>
-<section id="collaboration-opportunities" class="level3">
-<h3 class="anchored" data-anchor-id="collaboration-opportunities">Collaboration Opportunities</h3>
-<p>We’re actively seeking partnerships with:</p>
-<ul>
-<li><strong>Research Institutions:</strong> For data validation and methodology improvement</li>
-<li><strong>Environmental Agencies:</strong> For data integration and real-time monitoring</li>
-<li><strong>NGOs:</strong> For community outreach and impact assessment</li>
-<li><strong>Technology Partners:</strong> For infrastructure and development support</li>
-<li><strong>Funding Organizations:</strong> To expand our capabilities and reach</li>
-</ul>
-</section>
-<section id="report-an-issue" class="level3">
-<h3 class="anchored" data-anchor-id="report-an-issue">Report an Issue</h3>
-<p>Found a bug or have a technical issue? Please report it on our <a href="https://github.com/yourorg/atlas/issues">GitHub Issues page</a>.</p>
-</section>
-<section id="data-requests" class="level3">
-<h3 class="anchored" data-anchor-id="data-requests">Data Requests</h3>
-<p>For bulk data access or API integration: - Email: data.requests@example.com - Include: Organization name, intended use, and required data scope</p>
-</section>
-<section id="media-inquiries" class="level3">
-<h3 class="anchored" data-anchor-id="media-inquiries">Media Inquiries</h3>
-<p>For press and media inquiries: - Email: media@example.com - Phone: +1 (555) 123-4567</p>
-<hr>
-</section>
-<section id="location" class="level3">
-<h3 class="anchored" data-anchor-id="location">Location</h3>
-<p><strong>Environmental Risk Atlas Project</strong><br>
-123 Climate Street<br>
-San Francisco, CA 94102<br>
-United States</p>
-<p><em>Office hours: Monday-Friday, 9:00 AM - 5:00 PM PST</em></p>
-<hr>
-</section>
-<section id="frequently-asked-questions" class="level3">
-<h3 class="anchored" data-anchor-id="frequently-asked-questions">Frequently Asked Questions</h3>
-<p><strong>Q: Is the data free to use?</strong><br>
-A: Yes, our data is available under an open license for non-commercial use. Contact us for commercial licensing.</p>
-<p><strong>Q: How often is data updated?</strong><br>
-A: In production, data would be updated daily. This prototype uses static demonstration data.</p>
-<p><strong>Q: Can I contribute data?</strong><br>
-A: Absolutely! We welcome data contributions. Please contact us to discuss integration.</p>
-<p><strong>Q: Do you provide custom reports?</strong><br>
-A: Yes, we offer custom analysis and reporting for organizations. Contact us for details.</p>
-</section>
-</section>
 
 
 
 </main> <!-- /main -->
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBjb250YWN0TmFtZSA9IElucHV0cy50ZXh0KHtcclxuICBsYWJlbDogXCJOYW1lXCIsXHJcbiAgcGxhY2Vob2xkZXI6IFwiWW91ciBuYW1lXCJcclxufSlcclxuXHJcbnZpZXdvZiBjb250YWN0RW1haWwgPSBJbnB1dHMudGV4dCh7XHJcbiAgbGFiZWw6IFwiRW1haWxcIixcclxuICBwbGFjZWhvbGRlcjogXCJ5b3VyLmVtYWlsQGV4YW1wbGUuY29tXCIsXHJcbiAgdHlwZTogXCJlbWFpbFwiXHJcbn0pXHJcblxyXG52aWV3b2YgY29udGFjdFN1YmplY3QgPSBJbnB1dHMuc2VsZWN0KFxyXG4gIFtcIkdlbmVyYWwgSW5xdWlyeVwiLCBcIkRhdGEgUXVlc3Rpb25cIiwgXCJDb2xsYWJvcmF0aW9uXCIsIFwiVGVjaG5pY2FsIFN1cHBvcnRcIiwgXCJPdGhlclwiXSxcclxuICB7bGFiZWw6IFwiU3ViamVjdFwifVxyXG4pXHJcblxyXG52aWV3b2YgY29udGFjdE1lc3NhZ2UgPSBJbnB1dHMudGV4dGFyZWEoe1xyXG4gIGxhYmVsOiBcIk1lc3NhZ2VcIixcclxuICBwbGFjZWhvbGRlcjogXCJZb3VyIG1lc3NhZ2UgaGVyZS4uLlwiLFxyXG4gIHJvd3M6IDZcclxufSlcclxuXHJcbnZpZXdvZiBzdWJtaXRCdXR0b24gPSBJbnB1dHMuYnV0dG9uKFwiU2VuZCBNZXNzYWdlXCIpXHJcblxyXG5zdWJtaXNzaW9uUmVzdWx0ID0ge1xyXG4gIGlmIChzdWJtaXRCdXR0b24pIHtcclxuICAgIHJldHVybiBodG1sYFxyXG4gICAgICA8ZGl2IHN0eWxlPVwicGFkZGluZzogMXJlbTsgYmFja2dyb3VuZC1jb2xvcjogI2Q0ZWRkYTsgYm9yZGVyOiAxcHggc29saWQgI2MzZTZjYjsgYm9yZGVyLXJhZGl1czogNHB4OyBjb2xvcjogIzE1NTcyNDsgbWFyZ2luLXRvcDogMXJlbTtcIj5cclxuICAgICAgICA8c3Ryb25nPlRoYW5rIHlvdSBmb3IgeW91ciBtZXNzYWdlITwvc3Ryb25nPjxicj5cclxuICAgICAgICBXZSdsbCBnZXQgYmFjayB0byB5b3UgYXQgJHtjb250YWN0RW1haWx9IGFzIHNvb24gYXMgcG9zc2libGUuXHJcbiAgICAgICAgPGJyPjxicj5cclxuICAgICAgICA8ZW0+Tm90ZTogVGhpcyBpcyBhIGRlbW8gZm9ybS4gSW4gcHJvZHVjdGlvbiwgdGhpcyB3b3VsZCBpbnRlZ3JhdGUgd2l0aCBhbiBlbWFpbCBzZXJ2aWNlIG9yIGJhY2tlbmQgQVBJLjwvZW0+XHJcbiAgICAgIDwvZGl2PlxyXG4gICAgYDtcclxuICB9XHJcbn1cclxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdjb250YWN0TmFtZScpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdjb250YWN0RW1haWwnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnY29udGFjdFN1YmplY3QnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnY29udGFjdE1lc3NhZ2UnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc3VibWl0QnV0dG9uJykifV19
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ilxudmlld29mIGNvbnRhY3RGb3JtID0gSW5wdXRzLmZvcm0oe1xuICBOYW1lOiBJbnB1dHMudGV4dCh7IHBsYWNlaG9sZGVyOiBcIllvdXIgbmFtZVwiIH0pLFxuICBFbWFpbDogSW5wdXRzLnRleHQoeyBwbGFjZWhvbGRlcjogXCJ5b3VyLmVtYWlsQGV4YW1wbGUuY29tXCIsIHR5cGU6IFwiZW1haWxcIiB9KSxcbiAgU3ViamVjdDogSW5wdXRzLnNlbGVjdChcbiAgICBbXCJHZW5lcmFsIElucXVpcnlcIiwgXCJEYXRhIFF1ZXN0aW9uXCIsIFwiQ29sbGFib3JhdGlvblwiLCBcIlRlY2huaWNhbCBTdXBwb3J0XCIsIFwiT3RoZXJcIl0sXG4gICAgeyB2YWx1ZTogXCJHZW5lcmFsIElucXVpcnlcIiB9XG4gICksXG4gIE1lc3NhZ2U6IElucHV0cy50ZXh0YXJlYSh7IHBsYWNlaG9sZGVyOiBcIllvdXIgbWVzc2FnZSBoZXJlLi4uXCIsIHJvd3M6IDYgfSlcbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2Ygc3VibWl0ID0gSW5wdXRzLmJ1dHRvbihcIlNlbmQgTWVzc2FnZVwiLCB7dmFsdWU6IDB9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiXG5zdWJtaXNzaW9uUmVzdWx0ID0ge1xuICBpZiAoY29udGFjdEZvcm0gJiYgY29udGFjdEZvcm0uTmFtZSAmJiBjb250YWN0Rm9ybS5FbWFpbCAmJiBjb250YWN0Rm9ybS5NZXNzYWdlKSB7XG4gICAgcmV0dXJuIGh0bWxgXG4gICAgICA8ZGl2IHN0eWxlPVwibWFyZ2luLXRvcDogMXJlbTsgcGFkZGluZzogMXJlbTsgYmFja2dyb3VuZC1jb2xvcjogI2Q0ZWRkYTsgYm9yZGVyOiAxcHggc29saWQgI2MzZTZjYjsgYm9yZGVyLXJhZGl1czogNHB4OyBjb2xvcjogIzE1NTcyNDtcIj5cbiAgICAgICAgPHN0cm9uZz7inJMgVGhhbmsgeW91IGZvciB5b3VyIG1lc3NhZ2UhPC9zdHJvbmc+PGJyPlxuICAgICAgICBXZSdsbCBnZXQgYmFjayB0byB5b3UgYXQgPGI+JHtjb250YWN0Rm9ybS5FbWFpbH08L2I+IGFzIHNvb24gYXMgcG9zc2libGUuXG4gICAgICAgIDxicj48YnI+XG4gICAgICAgIDxlbT5Ob3RlOiBUaGlzIGlzIGEgZGVtbyBmb3JtLiBJbiBwcm9kdWN0aW9uLCB0aGlzIHdvdWxkIGludGVncmF0ZSB3aXRoIGFuIGVtYWlsIHNlcnZpY2Ugb3IgYmFja2VuZCBBUEkuPC9lbT5cbiAgICAgIDwvZGl2PlxuICAgIGA7XG4gIH1cbiAgcmV0dXJuIGh0bWxgYDtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnY29udGFjdEZvcm0nKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc3VibWl0JykifV19
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }

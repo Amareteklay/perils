@@ -264,4 +264,4 @@ Inputs.table(filteredData, {
 
 ---
 
-**Data Source:** Simulated environmental risk data for demonstration purposes. Last updated: 2024.
+**Data Source:** Simulated environmental risk data for demonstration purposes. Last updated: 2026.

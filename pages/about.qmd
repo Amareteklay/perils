@@ -1,10 +1,10 @@
 ---
-title: "About"
+title: ""
 ---
 
-::: {.about-section}
+:::  {.content-wrap}
 
-## About the Environmental Risk Atlas
+## About the Atlas
 
 The Environmental Risk Atlas is an interactive platform designed to visualize and monitor environmental risks across the globe. Our mission is to provide accessible, data-driven insights into the environmental challenges facing different regions worldwide.
 
@@ -41,41 +41,6 @@ Identifying areas at high risk of wildfires due to dry conditions, vegetation, a
 Monitoring severe weather patterns including hurricanes, cyclones, and extreme storm systems.
 :::
 
-### Our Approach
-
-We aggregate data from multiple sources including:
-
-- Satellite imagery and remote sensing data
-- National meteorological services
-- Environmental monitoring agencies
-- Research institutions and universities
-- International environmental organizations
-
-Our risk scores (0-10 scale) are calculated based on multiple factors including:
-
-- **Severity:** Intensity of the environmental threat
-- **Frequency:** How often events occur in the region
-- **Vulnerability:** Population exposure and infrastructure at risk
-- **Impact:** Historical and projected consequences
-
-### Technology
-
-This platform is built using modern web technologies to ensure accessibility and performance:
-
-- **Quarto:** For reproducible, interactive documents
-- **Observable JS:** For dynamic data visualization
-- **Leaflet:** For interactive mapping
-- **D3.js & Plot:** For statistical visualizations
-
-### Limitations
-
-This prototype uses simulated data for demonstration purposes. In a production environment, the platform would integrate with:
-
-- Real-time environmental monitoring systems
-- Historical climate databases
-- Predictive modeling systems
-- Ground-truth verification networks
-
 ### Get Involved
 
 We welcome collaboration from:
@@ -94,6 +59,6 @@ This project is open source and available on GitHub. We encourage contributions,
 
 ---
 
-*Last updated: February 2024*
+*Last updated: March 2026*
 
 :::

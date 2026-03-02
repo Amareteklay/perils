@@ -1,22 +1,18 @@
 /* =========================================================
    Perils — Modern polish + dashboard UI + Observable Inputs
-   Save as: assets/styles.css  (recommended) or styles.css
+   Save as: assets/styles.css
    ========================================================= */
 
 /* ---------- Design tokens ---------- */
 :root{
-  --bg: #0b1220;
   --surface: rgba(255,255,255,0.86);
-  --surface-2: rgba(255,255,255,0.94);
   --text: #0f172a;
   --muted: #475569;
 
   --primary-color: #2c3e50;
   --secondary-color: #3498db;
-  --accent-color: #e74c3c;
 
   --radius: 14px;
-  --radius-sm: 10px;
 
   --shadow-sm: 0 6px 18px rgba(2, 8, 23, 0.06);
   --shadow-md: 0 18px 40px rgba(2, 8, 23, 0.10);
@@ -31,32 +27,21 @@ body{
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* subtle atlas-style background */
   background:
     radial-gradient(1200px 600px at 20% 10%, rgba(52,152,219,0.16), transparent 60%),
     radial-gradient(900px 450px at 80% 0%, rgba(231,76,60,0.10), transparent 55%),
     linear-gradient(180deg, #f7f9fc 0%, #ffffff 55%, #f7f9fc 100%);
 }
 
-/* Make the content breathe */
 #quarto-content, .page-columns, main.content{
   padding-top: 1.25rem;
 }
 
-/* Headings: modern weight + spacing */
-h1, h2, h3{
-  letter-spacing: -0.02em;
-}
-h1{
-  font-weight: 750;
-  line-height: 1.1;
-}
-h2{
-  font-weight: 700;
-  margin-top: 2rem;
-}
+h1, h2, h3{ letter-spacing: -0.02em; }
+h1{ font-weight: 750; line-height: 1.1; }
+h2{ font-weight: 700; margin-top: 2rem; }
 
-/* ---------- Navbar polish ---------- */
+/* ---------- Navbar ---------- */
 .navbar{
   border-bottom: 1px solid rgba(15,23,42,0.08);
   backdrop-filter: blur(10px);
@@ -69,11 +54,19 @@ h2{
   font-weight: 600;
   opacity: 0.92;
 }
-.navbar .nav-link:hover{
-  opacity: 1;
+.navbar .nav-link:hover{ opacity: 1; }
+
+.navbar-dark{
+  background: rgba(15,23,42,0.92) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
 }
 
-/* ---------- Card-like sections ---------- */
+.navbar .container-fluid{
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---------- Cards / sections ---------- */
 .card, .filter-section, .feature-card, .about-section, .contact-form{
   background: var(--surface);
   border: 1px solid var(--border);
@@ -81,13 +74,11 @@ h2{
   box-shadow: var(--shadow-sm);
 }
 
-/* Make your existing blocks more premium */
-.filter-section{
-  padding: 1.25rem;
-}
+.filter-section{ padding: 1.25rem; }
 
 .feature-card{
   border-left: 4px solid rgba(52,152,219,0.9);
+  padding-left: 1.5rem;
 }
 
 /* ---------- Stat cards ---------- */
@@ -107,29 +98,19 @@ h2{
   background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), transparent 60%);
   transform: rotate(10deg);
 }
-.stat-card h3{
-  font-size: 2.2rem;
-  margin: 0;
-}
-.stat-card p{
-  margin: 0.45rem 0 0 0;
-  opacity: 0.92;
-}
+.stat-card h3{ font-size: 2.2rem; margin: 0; }
+.stat-card p{ margin: 0.45rem 0 0 0; opacity: 0.92; }
 
-/* ---------- Hero header ---------- */
-.hero{
-  margin: 0.5rem 0 1.25rem 0;
-}
+/* ---------- Hero ---------- */
+.hero{ margin: 0.5rem 0 1.25rem 0; }
 .hero-inner{
-  padding: 1.25rem 1.25rem;
+  padding: 1.25rem;
   border-radius: 16px;
   border: 1px solid rgba(15,23,42,0.10);
   background: rgba(255,255,255,0.86);
   box-shadow: 0 16px 38px rgba(2,8,23,0.08);
 }
-.hero h1{
-  margin: 0 0 0.35rem 0;
-}
+.hero h1{ margin: 0 0 0.35rem 0; }
 .hero-subtitle{
   color: var(--muted);
   font-size: 1.05rem;
@@ -144,16 +125,6 @@ h2{
   margin: 0.85rem 0 0 0;
 }
 
-/* NOTE:
-   Your left column is narrow on desktop (md-3), so 1-column KPIs is correct.
-   If later you move KPIs to a wider area, uncomment this:
-*/
-/*
-@media (min-width: 992px){
-  .kpi-grid{ grid-template-columns: repeat(3, 1fr); }
-}
-*/
-
 /* ---------- Map container ---------- */
 .map-container{
   height: 650px;
@@ -165,20 +136,14 @@ h2{
   background: rgba(255,255,255,0.94);
   position: relative;
 }
-.map-inner{
-  height: 100%;
-  width: 100%;
-}
+.map-inner{ height: 100%; width: 100%; }
 
-/* Leaflet controls: consistent rounded look */
 .leaflet-control{
   border-radius: 12px !important;
   overflow: hidden;
   box-shadow: 0 10px 26px rgba(2,8,23,0.14);
 }
-.leaflet-bar a{
-  border-radius: 0 !important;
-}
+.leaflet-bar a{ border-radius: 0 !important; }
 
 /* ---------- Legend ---------- */
 .legend{
@@ -211,48 +176,129 @@ h2{
 .legend-item:nth-child(3)::before{ background: #e74c3c; }
 .legend-item:nth-child(4)::before{ background: #9b59b6; }
 
-/* ---------- Contact form (kept from your original) ---------- */
+/* =========================================================
+   Contact form (Observable Inputs) — cleaned + fixed layout
+   ========================================================= */
+
 .contact-form{
-  max-width: 600px;
-  margin: 2rem auto;
+  max-width: 750px;
+  margin: 1.5rem auto;
+  padding: 1.25rem;
 }
+
+/* Hide Quarto code copy button inside the card */
+.contact-form .code-copy-button{ display: none !important; }
+
+/* Kill Observable “blue bar” borders and padding */
+.contact-form .observablehq,
+.contact-form .observablehq--inspect,
+.contact-form .observablehq--field,
+.contact-form form,
+.contact-form fieldset{
+  border-left: none !important;
+  padding-left: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Force single-column stacking (fixes textarea + button placement) */
+.contact-form form{
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 0.6rem !important;
+  margin: 0 0 0.9rem 0 !important;
+}
+
+/* Labels */
+.contact-form form > label{
+  font-weight: 650;
+  color: rgba(15,23,42,0.80);
+  margin: 0;
+}
+
+/* Controls */
 .contact-form input,
+.contact-form select,
 .contact-form textarea{
-  width: 100%;
-  padding: 0.75rem;
-  margin-bottom: 1rem;
+  width: 100% !important;
+  box-sizing: border-box;
+  padding: 0.7rem 0.85rem;
   border: 1px solid rgba(15,23,42,0.14);
   border-radius: 12px;
   font-size: 1rem;
   background: rgba(255,255,255,0.92);
   transition: box-shadow 0.2s, border-color 0.2s;
 }
+
+/* Select arrow */
+.contact-form select{
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(15,23,42,0.55) 50%),
+    linear-gradient(135deg, rgba(15,23,42,0.55) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 50%,
+    calc(100% - 13px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 2.25rem;
+}
+
+/* Focus */
 .contact-form input:focus,
+.contact-form select:focus,
 .contact-form textarea:focus{
   outline: none;
   border-color: rgba(52,152,219,0.55);
   box-shadow: 0 0 0 4px rgba(52,152,219,0.18);
 }
+
+.contact-form textarea{
+  min-height: 160px;
+  resize: vertical;
+}
+
+/* Button */
 .contact-form button{
+  width: 100% !important;
+  display: block !important;
+  margin-top: 0.25rem;
   background-color: var(--secondary-color);
   color: white;
-  padding: 0.75rem 2rem;
+  padding: 0.85rem 1rem;
   border: none;
   border-radius: 12px;
   font-size: 1rem;
   cursor: pointer;
-  font-weight: 650;
+  font-weight: 700;
   transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
   box-shadow: 0 10px 22px rgba(52,152,219,0.22);
-  transform: translateY(0);
 }
+
 .contact-form button:hover{
   background-color: var(--primary-color);
   box-shadow: 0 14px 28px rgba(44,62,80,0.22);
   transform: translateY(-1px);
 }
 
-/* ---------- Footer polish ---------- */
+/* Success message */
+.form-success{
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(34,197,94,0.30);
+  background: rgba(34,197,94,0.10);
+  color: rgba(21,87,36,0.95);
+}
+
+/* Mobile */
+@media (max-width: 480px){
+  .contact-form{ padding: 1rem; }
+  .contact-form input, .contact-form select, .contact-form textarea{
+    padding: 0.65rem 0.75rem;
+  }
+}
+
+/* ---------- Footer ---------- */
 .page-footer{
   margin-top: 4rem;
   padding-top: 2rem;
@@ -268,26 +314,18 @@ h2{
   border-bottom-color: rgba(71,85,105,0.75);
 }
 
-/* =========================================================
-   Observable Inputs styling (fixes the Filters layout)
-   ========================================================= */
-
-/* Each Observable Inputs control is usually a <form> */
+/* ---------- Observable inputs in filter-section ---------- */
 .filter-section form{
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.45rem;
   margin: 0 0 0.95rem 0;
 }
-
-/* Make labels clean and consistent */
 .filter-section form > label{
   font-weight: 650;
   color: #334155;
   margin: 0;
 }
-
-/* Inputs/selects full width + modern */
 .filter-section select,
 .filter-section input[type="number"],
 .filter-section input[type="text"]{
@@ -297,29 +335,28 @@ h2{
   padding: 0.6rem 0.75rem;
   background: rgba(255,255,255,0.92);
 }
-
-/* Range sliders full width */
-.filter-section input[type="range"]{
-  width: 100%;
-}
-
-/* Focus state */
+.filter-section input[type="range"]{ width: 100%; }
 .filter-section select:focus,
 .filter-section input:focus{
   outline: none;
   border-color: rgba(52,152,219,0.55);
   box-shadow: 0 0 0 4px rgba(52,152,219,0.18);
 }
-
-/* If Observable adds wrappers, keep them from shrinking strangely */
 .filter-section .observablehq,
 .filter-section .observablehq--inspect,
 .filter-section .observablehq--field{
   max-width: 100%;
 }
 
-/* Optional: small helper text */
-.muted{
-  color: #64748b;
-  font-size: 0.95rem;
+/* ---------- Centered content pages ---------- */
+.content-wrap{
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0.25rem 1rem 2rem 1rem;
 }
+.content-wrap p{
+  line-height: 1.75;
+  color: rgba(15,23,42,0.88);
+  font-size: 1.03rem;
+}
+.content-wrap h2{ margin-top: 1.75rem; }

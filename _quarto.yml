@@ -6,7 +6,7 @@ website:
   title: ""
   navbar:
     logo: assets/logo.svg
-    background: primary
+    background: light
     left:
       - text: "About"
         href: pages/about.qmd
